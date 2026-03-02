@@ -11,7 +11,7 @@
    <div class="container">
       <h1>Form Tambah Barang</h1>
 
-      <form id="formTambah">
+      <form id="formubah">
         <label>Nama barang</label>
         <input type="text" id="Namabarang" />
 
@@ -26,8 +26,8 @@
 
       <a href="daftar.html">Daftar barang</a>
     </div>
-   <script typ="module">
-     import{ambilbarang}from'./main.js'
+   <script type="module">
+     import{ambilbarang,ubahbarang}from'./main.js'
      // mengambil id dari url
     const urlparams = new URLSearchParams(window.location.search)
     const idbarang = urlparams.get('id')
@@ -39,6 +39,18 @@
     document.getElementById('Namabarang').value =Barang.Namabarang
     document.getElementById('Harga').value = Barang.Harga
     document.getElementById('Stok').value = Barang.Stok
+    
+    //menyimpan data barang yg sudah diketik
+    const formubah = document.getElementById('formubah')
+    formubah.addEventListener('submit', function (e) {
+      e.preventDefault()
+
+      const Namabarang = document.getElementById('Namabarang').value
+      const Harga = document.getElementById('Harga').value
+      const Stok = document.getElementById('Stok').value
+
+      ubahbarang(idbarang,Namabarang, Harga, Stok)
+    })
    </script>
 </body>
 

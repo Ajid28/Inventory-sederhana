@@ -114,9 +114,29 @@ export async function tambahbarang(data) {
 }
 //fungsi untuk mengambil data barangbedasarkan id
 //agar data ditampilkan di from ubah
-    export async function ambi(id){
+    export async function ambilbarang(id){
       const docRef=doc(db, "barang",id)
       const docSnap=await getDoc(docRef)
       
       return await docSnap.data()
     }
+    //fungsi untuk mengubah data barang
+    export async function ubahbarang(id,Namabarang,Harga,Stok){
+      await updateDoc(doc(db,"barang",id),{
+        Namabarang:Namabarang,
+        Harga:Harga,
+        Stok:Stok,
+      })
+      //alihkan ke halaman daftar barang
+      window.location.href ='daftar.html'
+    }
+    
+    //fungsi untuk menghapus data barang
+   export async function hapusbarang(id){
+    if (!confirm("yakin ingin menghapus data ini? "))return
+    //menghapus dokumen barang berdasarkan id
+    await deleteDoc(doc(db,"barang",id)) 
+    
+  //refresh data film
+  await Daftarbarang()
+  } 
