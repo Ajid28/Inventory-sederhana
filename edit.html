@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>edit barang</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+   <div class="container">
+      <h1>Form Tambah Barang</h1>
+
+      <form id="formTambah">
+        <label>Nama barang</label>
+        <input type="text" id="Namabarang" />
+
+        <label>Harga</label>
+        <textarea name="text" id="Harga" rows="4"></textarea> 
+
+        <label>Stok</label>
+        <input type="text" id="Stok">
+
+        <button id="tombolSimpan" type="submit">Simpan</button>
+      </form>
+
+      <a href="daftar.html">Daftar barang</a>
+    </div>
+   <script typ="module">
+     import{ambilbarang}from'./main.js'
+     // mengambil id dari url
+    const urlparams = new URLSearchParams(window.location.search)
+    const idbarang = urlparams.get('id')
+
+    // mengambil data barang
+    const Barang = await ambilbarang(idbarang)
+
+    // mengisi form
+    document.getElementById('Namabarang').value =Barang.Namabarang
+    document.getElementById('Harga').value = Barang.Harga
+    document.getElementById('Stok').value = Barang.Stok
+   </script>
+</body>
+
+</html>

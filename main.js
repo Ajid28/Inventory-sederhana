@@ -112,3 +112,11 @@ export async function tambahbarang(data) {
   // alihkan ke halaman daftar barang
   window.location.href = 'Daftar.html'
 }
+//fungsi untuk mengambil data barangbedasarkan id
+//agar data ditampilkan di from ubah
+    export async function ambi(id){
+      const docRef=doc(db, "barang",id)
+      const docSnap=await getDoc(docRef)
+      
+      return await docSnap.data()
+    }
